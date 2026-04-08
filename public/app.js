@@ -57,7 +57,7 @@ const inviteEmailInput = document.getElementById("inviteEmailInput");
 let joined = false;
 let username = "";
 let email = "";
-let currentRoomId = "design";
+let currentRoomId = window.localStorage.getItem("selectedRoomId") || "design";
 let rooms = [];
 let currentMembers = [];
 let invites = [];
@@ -72,6 +72,11 @@ function formatTime(timestamp) {
 
 function getCurrentRoom() {
   return rooms.find((room) => room.id === currentRoomId) || rooms[0] || null;
+}
+
+function setCurrentRoomId(roomId) {
+  currentRoomId = roomId;
+  window.localStorage.setItem("selectedRoomId", roomId);
 }
 
 function createAvatar(seed) {
@@ -160,7 +165,7 @@ function setJoinedState(isJoined) {
   const roomName = room ? room.name : "selected room";
   statusBanner.textContent = isJoined
     ? `Connected as ${username} (${email}) in ${roomName}`
-    : `Choose a room and join ${roomName}`;
+    : `Selected room: ${roomName}. Enter your details to join.`;
 }
 
 function switchView(view) {
@@ -351,7 +356,7 @@ function renderInvites() {
 }
 
 function goToRoomChat(roomId) {
-  currentRoomId = roomId;
+  setCurrentRoomId(roomId);
   switchView("chat");
   renderRooms();
   renderMembers([]);
@@ -381,10 +386,17 @@ joinButton.addEventListener("click", () => {
 
   username = enteredName.slice(0, 24);
   email = enteredEmail;
+  const selectedRoom = getCurrentRoom();
+
+  if (!selectedRoom) {
+    statusBanner.textContent = "Room list is still loading. Please wait a moment and try again.";
+    return;
+  }
+
   socket.emit("join-chat", {
     username,
     email,
-    roomId: currentRoomId
+    roomId: selectedRoom.id
   });
 });
 
@@ -470,18 +482,24 @@ socket.on("disconnect", () => {
 
 socket.on("room-catalog", ({ rooms: nextRooms }) => {
   rooms = nextRooms;
+  const storedRoomId = window.localStorage.getItem("selectedRoomId");
+
+  if (!rooms.find((room) => room.id === currentRoomId) && storedRoomId && rooms.find((room) => room.id === storedRoomId)) {
+    setCurrentRoomId(storedRoomId);
+  }
 
   if (!rooms.find((room) => room.id === currentRoomId) && rooms[0]) {
-    currentRoomId = rooms[0].id;
+    setCurrentRoomId(rooms[0].id);
   }
 
   renderRooms();
+  setJoinedState(joined);
 });
 
 socket.on("create-room-success", ({ roomId }) => {
   roomNameInput.value = "";
   roomDescInput.value = "";
-  currentRoomId = roomId;
+  setCurrentRoomId(roomId);
   switchView("rooms");
   statusBanner.textContent = "Room created successfully. Open it to start chatting.";
 });
@@ -502,7 +520,7 @@ socket.on("join-error", (errorMessage) => {
 });
 
 socket.on("room-joined", ({ room }) => {
-  currentRoomId = room.id;
+  setCurrentRoomId(room.id);
   updateRoomHeader();
   setJoinedState(true);
 });

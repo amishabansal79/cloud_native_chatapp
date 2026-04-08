@@ -7,7 +7,31 @@
       "type": "Public",
       "activity": "Live",
       "focus": "Design",
-      "history": []
+      "history": [
+        {
+          "kind": "system",
+          "text": "amisha joined the room",
+          "timestamp": "2026-04-08T06:26:18.333Z"
+        },
+        {
+          "kind": "message",
+          "username": "amisha",
+          "email": "amishabansal461@gmail.com",
+          "avatarSeed": "A",
+          "text": "jjdsjd",
+          "timestamp": "2026-04-08T06:26:22.406Z"
+        },
+        {
+          "kind": "system",
+          "text": "amisha left the room",
+          "timestamp": "2026-04-08T06:26:29.533Z"
+        },
+        {
+          "kind": "system",
+          "text": "amisha joined the room",
+          "timestamp": "2026-04-08T06:27:12.967Z"
+        }
+      ]
     },
     {
       "id": "backend",
@@ -16,7 +40,34 @@
       "type": "Technical",
       "activity": "Planning",
       "focus": "Backend",
-      "history": []
+      "history": [
+        {
+          "kind": "system",
+          "text": "amisha joined the room",
+          "timestamp": "2026-04-08T06:26:29.533Z"
+        },
+        {
+          "kind": "message",
+          "username": "amisha",
+          "email": "amishabansal461@gmail.com",
+          "avatarSeed": "A",
+          "text": "jvkdkksk",
+          "timestamp": "2026-04-08T06:26:35.626Z"
+        },
+        {
+          "kind": "message",
+          "username": "amisha",
+          "email": "amishabansal461@gmail.com",
+          "avatarSeed": "A",
+          "text": "jsnxkmlskm",
+          "timestamp": "2026-04-08T06:26:39.863Z"
+        },
+        {
+          "kind": "system",
+          "text": "amisha left the room",
+          "timestamp": "2026-04-08T06:26:49.642Z"
+        }
+      ]
     },
     {
       "id": "monitoring",
@@ -25,7 +76,34 @@
       "type": "Ops",
       "activity": "Review",
       "focus": "Monitoring",
-      "history": []
+      "history": [
+        {
+          "kind": "system",
+          "text": "amisha joined the room",
+          "timestamp": "2026-04-08T06:26:49.642Z"
+        },
+        {
+          "kind": "message",
+          "username": "amisha",
+          "email": "amishabansal461@gmail.com",
+          "avatarSeed": "A",
+          "text": "kmskmckmzklmksl",
+          "timestamp": "2026-04-08T06:26:52.998Z"
+        },
+        {
+          "kind": "message",
+          "username": "amisha",
+          "email": "amishabansal461@gmail.com",
+          "avatarSeed": "A",
+          "text": "jnskmvkma",
+          "timestamp": "2026-04-08T06:26:54.583Z"
+        },
+        {
+          "kind": "system",
+          "text": "amisha left the room",
+          "timestamp": "2026-04-08T06:27:00.567Z"
+        }
+      ]
     },
     {
       "id": "demo",
@@ -34,7 +112,26 @@
       "type": "Presentation",
       "activity": "Ready",
       "focus": "Demo",
-      "history": []
+      "history": [
+        {
+          "kind": "system",
+          "text": "amisha joined the room",
+          "timestamp": "2026-04-08T06:27:00.567Z"
+        },
+        {
+          "kind": "message",
+          "username": "amisha",
+          "email": "amishabansal461@gmail.com",
+          "avatarSeed": "A",
+          "text": "skkcmkaslk",
+          "timestamp": "2026-04-08T06:27:06.187Z"
+        },
+        {
+          "kind": "system",
+          "text": "amisha left the room",
+          "timestamp": "2026-04-08T06:27:12.967Z"
+        }
+      ]
     }
   ]
 }
