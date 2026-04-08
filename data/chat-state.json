@@ -1,0 +1,40 @@
+{
+  "rooms": [
+    {
+      "id": "design",
+      "name": "Design chat",
+      "description": "General collaboration room for the project team.",
+      "type": "Public",
+      "activity": "Live",
+      "focus": "Design",
+      "history": []
+    },
+    {
+      "id": "backend",
+      "name": "Backend sync",
+      "description": "API contracts, WebSocket logic, and health checks.",
+      "type": "Technical",
+      "activity": "Planning",
+      "focus": "Backend",
+      "history": []
+    },
+    {
+      "id": "monitoring",
+      "name": "Monitoring lab",
+      "description": "Prometheus, Grafana, alerts, and auto-scaling ideas.",
+      "type": "Ops",
+      "activity": "Review",
+      "focus": "Monitoring",
+      "history": []
+    },
+    {
+      "id": "demo",
+      "name": "Final demo",
+      "description": "Presentation flow, viva prep, and deployment screenshots.",
+      "type": "Presentation",
+      "activity": "Ready",
+      "focus": "Demo",
+      "history": []
+    }
+  ]
+}

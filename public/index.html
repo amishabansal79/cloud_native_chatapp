@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cloud Native Chat</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="workspace">
+      <aside class="rail">
+        <button id="refreshButton" class="brand refresh-button" type="button" title="Refresh app">CN</button>
+        <nav class="rail-nav">
+          <button class="rail-item active" type="button" data-view="chat">Chat</button>
+          <button class="rail-item" type="button" data-view="rooms">Rooms</button>
+          <button class="rail-item" type="button" data-view="team">Team</button>
+        </nav>
+        <div class="rail-footer">Live</div>
+      </aside>
+
+      <section class="panel sidebar">
+        <div class="sidebar-top" data-sidebar-view="chat">
+          <p class="eyebrow">Cloud-Native Room</p>
+          <h1>Design chat</h1>
+          <p class="subtitle">Real-time room with presence tracking, unique email entry, and group activity.</p>
+        </div>
+        <div class="sidebar-top hidden" data-sidebar-view="rooms">
+          <p class="eyebrow">Workspace Rooms</p>
+          <h1>Browse rooms</h1>
+          <p class="subtitle">Create new rooms, switch between them, and organize design, backend, and monitoring discussions.</p>
+        </div>
+        <div class="sidebar-top hidden" data-sidebar-view="team">
+          <p class="eyebrow">Team Space</p>
+          <h1>People and roles</h1>
+          <p class="subtitle">See who is active, assign simple roles, and draft invites for classmates or reviewers.</p>
+        </div>
+
+        <div class="search-card" data-sidebar-card="chat">
+          <span class="search-label">Room status</span>
+          <strong id="memberCount">0 members online</strong>
+          <p id="roomHint">Join the room to start chatting live with the team.</p>
+        </div>
+        <div class="search-card hidden" data-sidebar-card="rooms">
+          <span class="search-label">Selected room</span>
+          <strong id="selectedRoomName">Design chat</strong>
+          <p id="selectedRoomHint">General collaboration room for the project team.</p>
+        </div>
+        <div class="search-card hidden" data-sidebar-card="team">
+          <span class="search-label">Team summary</span>
+          <strong id="teamCount">0 people listed</strong>
+          <p id="teamHint">Your active room members appear here automatically.</p>
+        </div>
+
+        <div class="presence-card" data-sidebar-panel="chat">
+          <div class="section-head">
+            <h2>People present</h2>
+            <span id="onlineBadge" class="badge">0 online</span>
+          </div>
+          <div id="memberPreview" class="member-preview"></div>
+        </div>
+        <div class="presence-card hidden" data-sidebar-panel="rooms">
+          <div class="section-head">
+            <h2>Available rooms</h2>
+            <span class="badge" id="roomBadge">4 rooms</span>
+          </div>
+          <div id="roomList" class="stack-list"></div>
+        </div>
+        <div class="presence-card hidden" data-sidebar-panel="team">
+          <div class="section-head">
+            <h2>Team roster</h2>
+            <span class="badge" id="teamBadge">0 people</span>
+          </div>
+          <div id="teamList" class="stack-list"></div>
+        </div>
+
+        <div class="tips-card" data-sidebar-tips="chat">
+          <h2>Room rules</h2>
+          <ul>
+            <li>Each active email can join only once.</li>
+            <li>Messages appear for everyone in real time.</li>
+            <li>Presence updates when users join or leave.</li>
+          </ul>
+        </div>
+        <div class="tips-card hidden" data-sidebar-tips="rooms">
+          <h2>Room actions</h2>
+          <ul>
+            <li>Create rooms for design, backend, monitoring, or final demo prep.</li>
+            <li>Pick a room from the left to update the active workspace label.</li>
+            <li>The chat room remains the main live communication channel.</li>
+          </ul>
+        </div>
+        <div class="tips-card hidden" data-sidebar-tips="team">
+          <h2>Team actions</h2>
+          <ul>
+            <li>Assign simple roles to active members from the team page.</li>
+            <li>Create invite drafts for new teammates or reviewers.</li>
+            <li>Live members from chat also appear in the team roster.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel chat-panel" data-main-view="chat">
+        <header class="chat-header">
+          <div>
+            <p class="chat-kicker">Group conversation</p>
+            <h2>Design chat</h2>
+            <p id="headerMeta" class="chat-meta">0 members, 0 online</p>
+          </div>
+          <div class="chat-actions">
+            <span class="pulse-dot"></span>
+            <span>Live room</span>
+          </div>
+        </header>
+
+        <section class="join-card">
+          <div class="join-copy">
+            <h3>Join with your name and email</h3>
+            <p>The room blocks duplicate active emails, so each participant has a unique presence.</p>
+          </div>
+
+          <div class="join-row">
+            <input id="usernameInput" type="text" maxlength="24" placeholder="Your name" />
+            <input id="emailInput" type="email" maxlength="60" placeholder="Your email" />
+            <button id="joinButton" type="button">Join room</button>
+          </div>
+
+          <div id="statusBanner" class="status-banner">Not connected</div>
+        </section>
+
+        <div id="messages" class="messages" aria-live="polite"></div>
+
+        <form id="messageForm" class="composer">
+          <input
+            id="messageInput"
+            type="text"
+            maxlength="300"
+            placeholder="Write a message for the room"
+            disabled
+          />
+          <button id="sendButton" type="submit" disabled>Send</button>
+        </form>
+      </section>
+      <section class="panel app-view hidden" data-main-view="rooms">
+        <header class="view-header">
+          <div>
+            <p class="chat-kicker">Workspace navigation</p>
+            <h2>Rooms</h2>
+            <p class="chat-meta">Create a room and organize different parts of the project like design, backend, monitoring, and viva prep.</p>
+          </div>
+        </header>
+        <form id="roomForm" class="utility-form">
+          <input id="roomNameInput" type="text" maxlength="30" placeholder="Room name" />
+          <input id="roomDescInput" type="text" maxlength="80" placeholder="Short room description" />
+          <button type="submit">Create room</button>
+        </form>
+        <div id="roomCards" class="card-grid"></div>
+      </section>
+      <section class="panel app-view hidden" data-main-view="team">
+        <header class="view-header">
+          <div>
+            <p class="chat-kicker">Collaboration</p>
+            <h2>Team</h2>
+            <p class="chat-meta">Assign quick roles to active members and draft invites for new teammates.</p>
+          </div>
+        </header>
+        <form id="inviteForm" class="utility-form">
+          <input id="inviteNameInput" type="text" maxlength="30" placeholder="Invitee name" />
+          <input id="inviteEmailInput" type="email" maxlength="60" placeholder="Invitee email" />
+          <button type="submit">Create invite</button>
+        </form>
+        <div id="teamCards" class="card-grid"></div>
+        <div id="inviteCards" class="card-grid compact-grid"></div>
+      </section>
+
+      <aside class="panel info-panel" data-info-view="chat">
+        <div class="info-section">
+          <div class="section-head">
+            <h2>Room insights</h2>
+            <span class="badge accent">Interactive</span>
+          </div>
+          <div class="insight-grid">
+            <article>
+              <span>Total people</span>
+              <strong id="insightMembers">0</strong>
+            </article>
+            <article>
+              <span>Total messages</span>
+              <strong id="insightMessages">0</strong>
+            </article>
+          </div>
+        </div>
+
+        <div class="info-section">
+          <div class="section-head">
+            <h2>Active members</h2>
+            <span class="badge" id="sideBadge">0 online</span>
+          </div>
+          <div id="memberList" class="member-list"></div>
+        </div>
+      </aside>
+      <aside class="panel info-panel hidden" data-info-view="rooms">
+        <div class="info-section">
+          <div class="section-head">
+            <h2>Current room</h2>
+            <span class="badge accent">Workspace</span>
+          </div>
+          <div class="insight-grid">
+            <article>
+              <span>Room type</span>
+              <strong id="roomTypeInsight">Public</strong>
+            </article>
+            <article>
+              <span>Room activity</span>
+              <strong id="roomActivityInsight">Live</strong>
+            </article>
+          </div>
+        </div>
+        <div class="info-section">
+          <div class="section-head">
+            <h2>Room notes</h2>
+            <span class="badge" id="roomFocusBadge">Design</span>
+          </div>
+          <div id="roomInfoCards" class="stack-list"></div>
+        </div>
+      </aside>
+      <aside class="panel info-panel hidden" data-info-view="team">
+        <div class="info-section">
+          <div class="section-head">
+            <h2>Team insights</h2>
+            <span class="badge accent">People</span>
+          </div>
+          <div class="insight-grid">
+            <article>
+              <span>Active now</span>
+              <strong id="teamInsightActive">0</strong>
+            </article>
+            <article>
+              <span>Invites drafted</span>
+              <strong id="teamInsightInvites">0</strong>
+            </article>
+          </div>
+        </div>
+        <div class="info-section">
+          <div class="section-head">
+            <h2>Invite drafts</h2>
+            <span class="badge" id="inviteBadge">0 drafts</span>
+          </div>
+          <div id="inviteList" class="stack-list"></div>
+        </div>
+      </aside>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
